@@ -1,0 +1,4 @@
+data/paper1/
+__pycache__/
+*.pyc
+provenance_inputs/

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archive."
+title: "Data and code for: Decoupling precipitation and surface-mining controls on water clarity in Eastern Kentucky coalfield reservoirs, 2017–2026"
+type: software
+authors:
+  - family-names: Akwemoh
+    given-names: Amos Francis
+    orcid: "https://orcid.org/0009-0008-5530-8818"
+    affiliation: "Kentucky State University"
+  - family-names: Gyawali
+    given-names: Buddhi Raj
+    affiliation: "Kentucky State University"
+  - family-names: Basnet
+    given-names: Utkarsha
+    affiliation: "Kentucky State University"
+  - family-names: Adhikari
+    given-names: Seema
+    affiliation: "Kentucky State University"
+  - family-names: Satyal
+    given-names: Asmita
+    affiliation: "Kentucky State University"
+  - family-names: Oyebode
+    given-names: Owolabi
+    affiliation: "Kentucky State University"
+  - family-names: Zourarakis
+    given-names: Demetrio Periferachis
+    affiliation: "University of Kentucky"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-16"
+keywords: [surface coal mining, reservoirs, water clarity, turbidity, rainfall, mixed-effects models, Sentinel-2, Landsat, Kentucky]
+references:
+  - type: dataset
+    title: "Data and code for: Transferring Sentinel-2 and Landsat 8/9 water-quality retrievals to data-scarce Appalachian coalfield reservoirs"
+    doi: 10.5281/zenodo.24413005
+    version: "1.2.1"

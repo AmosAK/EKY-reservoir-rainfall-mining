@@ -1,0 +1,13 @@
+lake,area_sqmi,area_km2,outlet_lat,outlet_lon,n_parts,stations,stations_inside,missing,expected_sqmi_approx,pct_diff,note
+Buckhorn,408.34,1057.6,37.34278,-83.46979,1,3,3,,408.0,0.1,
+Cannon Creek,4.58,11.9,36.68472,-83.69226,1,4,4,,,,
+Cave Run,825.72,2138.6,38.11753,-83.53189,1,4,4,,826.0,-0.0,
+Chenoa,6.61,17.1,36.67735,-83.8493,1,2,2,,,,
+Cranks Creek,24.86,64.4,36.73835,-83.23931,1,3,3,,,,nested inside Martins Fork
+Dewey,205.99,533.5,37.7356,-82.7288,1,3,3,,207.0,-0.5,
+Fishtrap,390.36,1011.0,37.43055,-82.41503,1,3,3,,392.0,-0.4,
+Grayson,195.58,506.5,38.25212,-82.98479,1,3,2,21KY_WQX-CLN212,196.0,-0.2,"CLN212 sits at the dam, 31 m from outlet / 22 m outside 30 m grid edge; kept with Grayson"
+Martins Fork,55.66,144.2,36.75211,-83.25831,1,1,1,,56.0,-0.6,
+Paintsville,92.71,240.1,37.83842,-82.87095,1,5,5,,92.0,0.8,
+Smoky Valley,13.1,33.9,38.36591,-83.11743,1,2,2,,,,
+Yatesville,207.73,538.0,38.12497,-82.69823,1,4,4,,208.0,-0.1,

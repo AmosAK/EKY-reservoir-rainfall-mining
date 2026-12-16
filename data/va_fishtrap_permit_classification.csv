@@ -1,0 +1,59 @@
+PermitNo,Operation,MineTypes,PermitStat,OrigIssue,cls,active,recent
+,,,,,unknown,False,False
+1701300,COMPAC #1 MINE,Undergrd. - R P/Surface-Contour/AF-Refuse Disp/Surface - Auger,A,1990-11-28,SF,True,False
+1200354,WINSTON MINE #9,Undergrd. - R P,A,1983-12-07,UG,True,False
+1201574,CONAWAY CREEK DEEP MINE,Undergrd. - R P,A,1996-09-26,UG,True,False
+1402273,VP-3 MINES,PREP PLANT/AF-Refuse Disp/Undergrd. - LW,A,1983-12-29,UG,True,False
+1102136,JONES FORK SURFACE MINE #4,Surface-Contour/Surface - Auger,A,2014-10-16,SF,True,True
+1102135,JONES FORK SURFACE MINE #3,Surface-Contour/Surface - Auger,CL,2006-10-31,SF,False,False
+1601788,CONVICT HOLLOW REMINING PERMIT,Surface-Contour/Surface - Auger/Undergrd. - R P,CL,2001-11-20,SF,False,False
+1200194,ORA #3,Undergrd. - R P/EQUPMNT STORAGE,CR,1983-10-05,UG,False,False
+1202250,JSCC #4,Undergrd. - R P/RECLAIM ONLY,CR,1983-12-30,UG,False,False
+1300404,LOADING TIPPLE #1,AF-Load-out Fac,A,1983-12-20,UG,True,False
+,,,,,unknown,False,False
+,,,,,unknown,False,False
+,,,,,unknown,False,False
+,,,,,unknown,False,False
+1400345,WELLMORE #8 PREPARATION PLANT,PREP PLANT/Undergrd. - R P,A,1983-12-05,UG,True,False
+1102081,ROCKHOUSE SOUTH SURFACE MINE,Surface - Area,CR,2012-03-01,SF,False,True
+1202340,MINE #1 (DACOAL),Undergrd. - R P,A,2002-01-16,UG,True,False
+1202338,CLINTWOOD H-1 MINE,Undergrd. - R P,A,2005-05-23,UG,True,False
+1102343,JONES FORK #2 MINE,RECLAIM ONLY/Surface-Contour/Surface - Auger/Surf-Steep Slop/AF-Refuse Disp,CL,2012-12-10,SF,False,True
+1502344,S5 AILY BRANCH SURFACE MINE,RECLAIM ONLY/Surface - Area/Surface - Auger/Surface-Contour/PREP PLANT/AF-Refuse Disp/Surf-Steep Slop,CL,2012-02-27,SF,False,True
+1300454,WELLMORE #7 PREP PLANT,PREP PLANT,A,1983-12-27,UG,True,False
+1300451,WELLMORE #8 REFUSE DISPOSAL AREA,AF-Refuse Disp/Surf-Steep Slop/Surface - Auger,A,1983-12-27,SF,True,False
+1501923,STATELINE BRANCH REFUSE FACILITY,Surface-Contour/AF-Refuse Disp/Surface - Auger,A,2004-09-16,SF,True,False
+1201539,BUCHANAN PRODUCTION COMPANY-MINE #2,Undergrd. - R P,CR,1995-09-25,UG,False,False
+1300426,HARPERS BRANCH REFUSE FACILITY,AF-Refuse Disp/Undergrd. - R P,A,1983-12-22,UG,True,False
+1200335,ENOCH'S BRANCH DEEP MINE,Undergrd. - R P,A,1983-12-01,UG,True,False
+1102305,AIRPORT SURFACE MINE,Surface - Area/Surface-Contour/Surf-Steep Slop,CR,2020-01-08,SF,False,True
+1202055,LOWER MILL BRANCH MINE,Undergrd. - R P,CR,2010-11-22,UG,False,True
+1202379,R-37 ABNERS FORK DEEP MINE,Undergrd. - R P,A,1997-01-31,UG,True,False
+1402382,ENGLISH BRANCH PREP PLANT,PREP PLANT/AF-Refuse Disp/Undergrd. - R P,A,1983-12-22,UG,True,False
+1102228,JONES FORK - VIRGINIA SURFACE MINE,Surface-Contour/Surface - Auger/Surf-Steep Slop,A,2017-04-25,SF,True,True
+1402290,VP MINE #8 (FORMERLY VP 5),PREP PLANT/Undergrd. - LW /AF-Refuse Disp,A,1983-12-29,UG,True,False
+1102030,CONVICT HOLLOW EAST MINE,Surface-Contour/Surface - Auger/Surface - Area,A,2009-01-08,SF,True,False
+1102133,SURFACE MINERALS MINE NO. 1,Surface - Area/Surf-Steep Slop/Surface - Auger,A,2015-09-10,SF,True,True
+1402288,VP MINE #8 (FORMERLY VP MINE #6),PREP PLANT/Undergrd. - R P/AF-Refuse Disp/Undergrd. - LW,A,1983-12-29,UG,True,False
+1102001,HUFFMAN FORK MINE,Surface-Contour/Surface - Area/Surface - Auger/Surf-Steep Slop,A,2007-08-08,SF,True,False
+1201345,MINE #16,Undergrd. - R P,A,1991-05-09,UG,True,False
+1202118,ROCKLICK - SPLASHDAM UG MINE,Undergrd. - R P,A,2014-04-28,UG,True,True
+1101701,STARR BRANCH STRIP,Surface-Contour,A,1999-11-05,SF,True,False
+1300398,DOCK #14,PREP PLANT,A,1983-12-20,UG,True,False
+1401493,MINE #25/29,AF-Refuse Disp/Undergrd. - R P,CR,1994-02-25,UG,False,False
+1601816,ELKINS BRANCH REMINING PERMIT,Surf-Steep Slop/Surface - Auger/Surface-Contour,A,2002-10-29,SF,True,False
+1601787,BUCKEYE BRANCH/CANEY FORK REMINING,Surface-Contour/Surface - Auger/Undergrd. - R P,A,2001-11-16,SF,True,False
+1301226,WEST FORK REFUSE IMPOUNDMENT,AF-Refuse Disp,A,1989-07-20,UG,True,False
+1401645,SPLASHDAM MINE #1,Undergrd. - R P/AF-Refuse Disp,A,1997-12-18,UG,True,False
+1201273,MINE #14,Undergrd. - R P,CR,1983-11-01,UG,False,False
+1201749,MERIDIAN #2 MINE,Undergrd. - R P,CL,2000-06-07,UG,False,False
+1201442,DOMINION #26,Undergrd. - R P,A,1992-11-04,UG,True,False
+1300453,HARPERS BRANCH SLURRY IMPOUNDMENT FACILITY,PREP PLANT/AF-Refuse Disp,A,1983-12-27,UG,True,False
+1402291,VP #1,Undergrd. - LW /PREP PLANT/AF-Refuse Disp,A,1983-12-29,UG,True,False
+1202397,JAWBONE MINE NO. 1,Undergrd. - R P,A,2025-09-16,UG,True,True
+1102199,DOG FORK SURFACE MINE,Surface - Auger/Surface-Contour,A,2017-02-08,SF,True,True
+1202093,HACKNEY CREEK HAGY MINE,Undergrd. - R P,A,2013-07-02,UG,True,True
+1102342,PMC-2 PEAKS BRANCH,Surface - Area/Surface-Contour/Surface - Auger/Surf-Steep Slop/RECLAIM ONLY,CL,2016-04-29,SF,False,True
+1101823,ROCKHOUSE HIGHWALL/SURFACE MINE,Surface - Auger/Surface-Contour,A,2003-01-13,SF,True,False
+1402152,BUCHANAN NO. 1 MINE,Undergrd. - R P/Undergrd. - LW /AF-Refuse Disp/Surf-Steep Slop,A,1983-03-08,UG,True,False
+1202170,TILLEY BRANCH DEEP MINE,Undergrd. - R P,A,2016-12-08,UG,True,True

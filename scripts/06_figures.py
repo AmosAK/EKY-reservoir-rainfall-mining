@@ -34,7 +34,7 @@ def save(fig, name):
 
 
 def panel(ax, letter):
-    """MDPI-style panel label, e.g. (A), at the top-left corner outside the axes."""
+    """Panel label, e.g. (A), at the top-left corner outside the axes."""
     ax.text(-0.12, 1.03, f"({letter})", transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom")
 
 

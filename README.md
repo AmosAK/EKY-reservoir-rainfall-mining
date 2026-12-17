@@ -3,7 +3,7 @@
 Data and code for:
 
 > Akwemoh, A.F.; Gyawali, B.R.; Basnet, U.; Adhikari, S.; Satyal, A.; Oyebode, O.; Zourarakis, D.P. *Decoupling Precipitation and Surface-Mining
-> Controls on Water Clarity in Eastern Kentucky Coalfield Reservoirs, 2017–2026.
+> Controls on Water Clarity in Eastern Kentucky Coalfield Reservoirs, 2017–2026.*
 
 The analysis relates station-level Sentinel-2 and Landsat 8/9 turbidity and Secchi depth at 12 reservoirs to
 PRISM antecedent rainfall and to two measures of mining in each delineated watershed (surface-mine permit

@@ -1,0 +1,23 @@
+sensor,response,model,n,p,p_t10,coef
+Sentinel-2,lturb,mixed model,4149,4.4330055856968326e-11,,
+Sentinel-2,lturb,"reservoir FE, SE clustered by reservoir",4149,0.013400684467634826,0.032938667353673345,
+Sentinel-2,lturb,"thinned, 1 image per station per 10 days",3141,2.2041206736712109e-10,,
+Sentinel-2,lturb,14-day antecedent rain,4149,1.2877013039405985e-18,,0.03162080184340922
+Sentinel-2,lturb,30-day antecedent rain,4149,3.168858960927317e-29,,0.06431036868730394
+Sentinel-2,lturb,lag-1 residual correlation (<= 10 days),2148,,,0.41995681711097094
+Sentinel-2,lsec,mixed model,4149,4.568865802977732e-06,,
+Sentinel-2,lsec,"reservoir FE, SE clustered by reservoir",4149,0.021875171435840057,0.04482050077756172,
+Sentinel-2,lsec,"thinned, 1 image per station per 10 days",3141,0.0002044321645424705,,
+Sentinel-2,lsec,14-day antecedent rain,4149,2.9994781605471425e-09,,-0.014624249355770329
+Sentinel-2,lsec,30-day antecedent rain,4149,1.6198219488470532e-15,,-0.03142588136440129
+Landsat 8/9,lturb,mixed model,2641,1.5292791500848477e-05,,
+Landsat 8/9,lturb,"reservoir FE, SE clustered by reservoir",2641,0.007640523529892626,0.023591325917422523,
+Landsat 8/9,lturb,"thinned, 1 image per station per 10 days",2352,1.2285781419477507e-06,,
+Landsat 8/9,lturb,14-day antecedent rain,2641,4.486975665599782e-06,,0.02315722710860089
+Landsat 8/9,lturb,30-day antecedent rain,2641,3.0615308955645676e-13,,0.062211331062678704
+Landsat 8/9,lturb,lag-1 residual correlation (<= 10 days),887,,,0.35589721108794276
+Landsat 8/9,lsec,mixed model,2641,0.00012383261672629695,,
+Landsat 8/9,lsec,"reservoir FE, SE clustered by reservoir",2641,0.02699039518825686,0.05141620579688766,
+Landsat 8/9,lsec,"thinned, 1 image per station per 10 days",2352,2.672537204186799e-05,,
+Landsat 8/9,lsec,14-day antecedent rain,2641,0.00033013186786149355,,-0.013797842224803377
+Landsat 8/9,lsec,30-day antecedent rain,2641,8.952951199526681e-06,,-0.028984985387712582

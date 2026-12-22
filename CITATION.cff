@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article and this archive."
-title: "Data and code for: Decoupling precipitation and surface-mining controls on water clarity in Eastern Kentucky coalfield reservoirs, 2017–2026"
+title: "Data and code for: Rainfall and surface mining as drivers of satellite-derived water clarity in Eastern Kentucky coalfield reservoirs, 2017–2026"
 type: software
 authors:
   - family-names: Akwemoh
@@ -26,8 +26,8 @@ authors:
     given-names: Demetrio Periferachis
     affiliation: "University of Kentucky"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.1.0"
+date-released: "2026-12-22"
 keywords: [surface coal mining, reservoirs, water clarity, turbidity, rainfall, mixed-effects models, Sentinel-2, Landsat, Kentucky]
 references:
   - type: dataset

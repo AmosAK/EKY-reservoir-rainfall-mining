@@ -1,20 +1,22 @@
-# Rainfall and surface-mining controls on water clarity in Eastern Kentucky coalfield reservoirs, 2017–2026
+# Rainfall and surface mining as drivers of satellite-derived water clarity in Eastern Kentucky coalfield reservoirs, 2017–2026
 
 Data and code for:
 
-> Akwemoh, A.F.; Gyawali, B.R.; Basnet, U.; Adhikari, S.; Satyal, A.; Oyebode, O.; Zourarakis, D.P. *Decoupling Precipitation and Surface-Mining
-> Controls on Water Clarity in Eastern Kentucky Coalfield Reservoirs, 2017–2026.*
+> Akwemoh, A.F.; Gyawali, B.R.; Basnet, U.; Adhikari, S.; Satyal, A.; Oyebode, O.; Zourarakis, D.P. *Rainfall and Surface Mining as Drivers of
+> Satellite-Derived Water Clarity in Eastern Kentucky Coalfield Reservoirs, 2017–2026.*
 
 The analysis relates station-level Sentinel-2 and Landsat 8/9 turbidity and Secchi depth at 12 reservoirs to
 PRISM antecedent rainfall and to two measures of mining in each delineated watershed (surface-mine permit
 coverage and SkyTruth's annual satellite-mapped mine land), using mixed-effects
-models with small-sample inference, storm-recovery comparisons, trend tests and power analysis.
+models with small-sample inference, storm-recovery comparisons, trend tests and power analysis. Version 1.1.0 adds
+watershed-mean rainfall, propagation of the satellite retrieval uncertainty, inflow discharge at four USGS gauges,
+reservoir residence time, distance-weighted mining and the risk of post-storm turbidity spikes.
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
-python run_all.py          # about 3 minutes; writes results/ and figures/
+python run_all.py          # about 25 minutes (13_retrieval_uncertainty.py takes ~20); writes results/ and figures/
 ```
 
 `run_all.py` first runs `scripts/00_get_inputs.py`, which downloads the input satellite series (below) and checks
@@ -22,12 +24,11 @@ their SHA-256 checksums.
 
 ## Input satellite data (not part of this archive)
 
-The water-quality series come from a separate study and its archive:
+The water-quality series come from a separate, archived dataset:
 
-- Akwemoh, A.F.; Gyawali, B.R.; Basnet, U.; Zourarakis, D.P. Transferring Sentinel-2 and Landsat 8/9 water-quality
-  retrievals to data-scarce Appalachian coalfield reservoirs: A withheld-reservoir test. *GIScience & Remote
-  Sensing*, under review.
-- Data and code, version 1.2.1: https://doi.org/10.5281/zenodo.24413005 (files `data/eky_timeseries_sentinel2.csv`,
+- Akwemoh, A.F.; Gyawali, B.R.; Basnet, U.; Zourarakis, D.P. Data and code for: Transferring Sentinel-2 and Landsat 8/9
+  water-quality retrievals to data-scarce Appalachian coalfield reservoirs, version 1.2.1. Zenodo.
+  https://doi.org/10.5281/zenodo.24413005 (files `data/eky_timeseries_sentinel2.csv`,
   `data/eky_timeseries_landsat89.csv`, `data/eky_stations.csv`).
 
 They are downloaded into `data/paper1/`. Without internet access, copy those three files there by hand.
@@ -37,6 +38,9 @@ They are downloaded into `data/paper1/`. Without internet access, copy those thr
 | Path | What it is |
 |---|---|
 | `data/eky_prism_antecedent_by_image.csv` | PRISM rainfall over the preceding 1–30 days, 7-day temperature and days since a ≥ 25 mm day, for every station-date of both sensors |
+| `data/eky_prism_watershed_daily.csv` | Daily PRISM precipitation and temperature averaged over each of the 12 watersheds, 2016–2026, from `earth_engine/eky_prism_watershed.js` |
+| `data/eky_usgs_daily_discharge.csv` | USGS daily mean discharge (cfs) at seven gauges, 2016–2026 (NWIS, https://doi.org/10.5066/F7P55KJN); four upstream gauges are used |
+| `data/eky_distance_weighted_mining.csv` | SkyTruth mine land per watershed, unweighted and weighted by distance to the stations (`provenance/distance_weighting.py`) |
 | `data/eky_prism_daily.csv` | Daily PRISM precipitation and temperature at the 37 stations, 2016–2026 (Figure 3) |
 | `data/eky_watershed_mining.csv` | % of each StreamStats watershed under Kentucky (+ current Virginia, Fishtrap) mine permits: all, surface, underground, active, issued since 2010 |
 | `data/eky_watershed_mining_KYonly.csv` | Same, Kentucky permits only |
@@ -53,6 +57,7 @@ They are downloaded into `data/paper1/`. Without internet access, copy those thr
 | `gis/eky_station_10km_buffers.gpkg` | 10 km buffers around each reservoir's stations |
 | `gis/va_current_permits_fishtrap.gpkg` | Current Virginia coal permits in the Fishtrap watershed |
 | `earth_engine/eky_nlcd_landcover.js` | Google Earth Engine script that exports NLCD land-cover pixel counts for the 12 watersheds |
+| `earth_engine/eky_prism_watershed.js` | Google Earth Engine script that exports daily PRISM averaged over each watershed (polygons embedded) |
 | `earth_engine/eky_prism_drivers.js` | Google Earth Engine script that exports daily PRISM at the 37 stations |
 | `scripts/` | Analysis scripts (below) |
 | `provenance/` | Scripts that produced the derived inputs (need the raw downloads listed in each header) |
@@ -75,6 +80,12 @@ Result file names keep the numbering of an earlier draft: `table2_*` is Table 3 
 | `07_active_mining.py` | Table 10 | `table9_active_mining_within.csv`, `table9_active_mining_leave_one_out.csv` |
 | `10_other_sources.py` | Section 3.5 other sources (forest loss, years since mining, roads, slope, soil K factor, carbonate bedrock), Table S5 panel D additions, 5 km buffer check, developed-land change | `other_sources_vs_mining.csv`, `tableS2D_other_sources.csv`, `buffer5_mining_level.csv`, `developed_change.csv` |
 | `11_rain_landcover.py` | Table 2 (land cover by watershed); Section 3.2 rain response by reservoir, land cover and watershed size; Table S6 | `table_landcover_by_watershed.csv`, `rain_effect_by_reservoir.csv`, `rain_effect_vs_landcover_spearman.csv`, `rain_x_landcover.csv`, `rain_x_watershed_size.csv` |
+| `12_watershed_rainfall.py` | Section 3.7, Table 11 rows 1–2 | `watershed_vs_station_rain.csv`, `watershed_station_rain_correlation.csv` |
+| `13_retrieval_uncertainty.py` (+ `mc_worker.py`) | Sections 2.6 and 3.7, Table 11 rows 3–4 | `retrieval_uncertainty_draws.csv`, `retrieval_uncertainty_mc.csv` |
+| `14_inflow_discharge.py` | Section 3.8 inflow discharge | `discharge_vs_rain_models.csv`, `gauge_runoff.csv` |
+| `15_residence_time.py` | Section 3.8 residence time (run after 14) | `residence_time.csv`, `residence_time_models.csv` |
+| `16_distance_weighted_mining.py` | Section 3.8 distance-weighted mining | `distance_weighted_mining_models.csv` |
+| `17_exceedance.py` | Section 3.8, Table 12 | `exceedance_by_rain.csv`, `exceedance_gee.csv` |
 | `09_coauthor_checks.py` | t(9) p-values in Tables 4 and 6, Table 5 CIs, Table 7 without 2026, Table S5 nesting and in-domain checks, Table 10 BH, Cranks Creek in-domain share by year | `check_A`–`check_H_*.csv` |
 
 SkyTruth data (MTM_Annual_Extent, updated 4 November 2025) come from https://www.skytruth.org/mtr-data-files/;
@@ -93,6 +104,8 @@ Figure 1 was drawn in ArcGIS Pro from `gis/` and `data/eky_watershed_mining.csv`
 - Models: `log10(Y) ~ log(1+P7) + log(1+P1) + season + temperature + year (+ mining terms)`, reservoir random intercept
   (and random slope where stated), station variance component; REML; best converged fit of L-BFGS, Powell and
   Nelder–Mead.
+- Watershed rainfall: as station rainfall, but from `data/eky_prism_watershed_daily.csv` (`common.load_ws`).
+- Retrieval uncertainty: 200 draws per scenario from each retrieval's 10th–90th percentile interval (split normal, log10 scale), with and without a shared error per reservoir; Rubin's rules.
 - Mining terms: *t* test on 9 df (11 reservoirs − 2). Cave Run is excluded from the models (25 in-domain
   Sentinel-2 dates).
 

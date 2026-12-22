@@ -1,0 +1,25 @@
+sensor,lake,r
+Sentinel-2,all,0.9465880525682973
+Sentinel-2,Buckhorn,0.8501248043302608
+Sentinel-2,Cannon Creek,0.985474694380524
+Sentinel-2,Chenoa,0.9998054067651041
+Sentinel-2,Cranks Creek,0.979550843264198
+Sentinel-2,Dewey,0.9072636480393242
+Sentinel-2,Fishtrap,0.824236507950392
+Sentinel-2,Grayson,0.9493041501128926
+Sentinel-2,Martins Fork,0.9778721836417608
+Sentinel-2,Paintsville,0.9772335645827797
+Sentinel-2,Smoky Valley,0.9693127266183472
+Sentinel-2,Yatesville,0.9716141965139001
+Landsat 8/9,all,0.9557562853046712
+Landsat 8/9,Buckhorn,0.8918176003406598
+Landsat 8/9,Cannon Creek,0.9923083733380887
+Landsat 8/9,Chenoa,0.9997532122506355
+Landsat 8/9,Cranks Creek,0.9880697560208763
+Landsat 8/9,Dewey,0.9028961351972432
+Landsat 8/9,Fishtrap,0.8578570132494046
+Landsat 8/9,Grayson,0.9117603732235128
+Landsat 8/9,Martins Fork,0.9902912438995093
+Landsat 8/9,Paintsville,0.9790889381266533
+Landsat 8/9,Smoky Valley,0.9687251546973313
+Landsat 8/9,Yatesville,0.9659115225904004

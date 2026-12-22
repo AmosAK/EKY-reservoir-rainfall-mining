@@ -1,6 +1,6 @@
 """Download the station-level satellite water-quality series used as input.
 
-Source: Akwemoh et al. (under review), archived on Zenodo
+Source: archived dataset on Zenodo (Akwemoh et al., 2026)
 (https://doi.org/10.5281/zenodo.24413005, release v1.2.1 of
 github.com/AmosAK/EKY-reservoir-satellite-transfer). Files are checked
 against the SHA-256 checksums below. If you have no internet access, copy the

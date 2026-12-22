@@ -71,47 +71,54 @@ def pair_plot(ax, x, a, b, c2, cl, below=(), left=None):
 # ---------------- Figure 2: workflow ----------------
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
+TS, BS = 8, 7  # box title and body sizes (pt); drawn at page width (7.2 in)
+
 
 def box(ax, x, y, w, h, title, lines):
     """Plain box (units are inches): bold title and centred lines of text."""
-    ax.add_patch(Rectangle((x, y), w, h, fill=False, lw=0.9, ec="black"))
-    ax.text(x + w / 2, y + h - 0.1, title, ha="center", va="top", fontsize=9.5, fontweight="bold")
-    ax.text(x + w / 2, y + h - 0.32, "\n".join(lines), ha="center", va="top", fontsize=8, linespacing=1.4)
+    ax.add_patch(Rectangle((x, y), w, h, fill=False, lw=0.8, ec="black"))
+    ax.text(x + w / 2, y + h - 0.07, title, ha="center", va="top", fontsize=TS, fontweight="bold")
+    ax.text(x + w / 2, y + h - 0.27, "\n".join(lines), ha="center", va="top", fontsize=BS, linespacing=1.35)
 
 
 def arrow(ax, x, y0, y1):
-    ax.add_patch(FancyArrowPatch((x, y0), (x, y1), arrowstyle="-|>", mutation_scale=9, lw=0.9, color="black",
+    ax.add_patch(FancyArrowPatch((x, y0), (x, y1), arrowstyle="-|>", mutation_scale=7, lw=0.8, color="black",
                                  shrinkA=0, shrinkB=0))
 
 
-fig = plt.figure(figsize=(10, 5.3))
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 10); ax.set_ylim(0, 5.3); ax.axis("off")
-top = [("Satellite water quality", ["Sentinel-2, Landsat 8/9", "turbidity, Secchi depth", "37 stations, 2017–2026"]),
-       ("Rainfall", ["PRISM daily precipitation", "and temperature", "2016–2026"]),
-       ("Watersheds and mining", ["StreamStats watersheds", "KY and VA mine permits", "SkyTruth mine land, 1985–2024"]),
-       ("Other watershed data", ["NLCD land cover, forest loss", "roads and slope", "soils (SSURGO), geology (SGMC)"])]
+W, H = 7.2, 5.25
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+bw, gap, x0 = 1.68, 0.12, 0.06
+full = 4 * bw + 3 * gap
+top = [("Satellite water quality", ["Sentinel-2, Landsat 8/9", "turbidity, Secchi depth", "with prediction intervals", "37 stations, 2017\u20132026"]),
+       ("Rainfall", ["PRISM daily, 2016\u20132026", "at the stations and", "averaged over each", "watershed"]),
+       ("Watersheds and mining", ["StreamStats watersheds", "KY and VA mine permits", "SkyTruth mine land,", "1985\u20132024"]),
+       ("Other watershed data", ["Land cover, forest loss,", "roads, slope, soils, geology", "USGS inflow discharge", "NID reservoir storage"])]
 for i, (t, l) in enumerate(top):
-    x = 0.1 + i * 2.5
-    box(ax, x, 4.25, 2.3, 0.95, t, l)
-    arrow(ax, x + 1.15, 4.25, 4.0)
-box(ax, 0.1, 3.35, 9.8, 0.65, "Variables for each station-date and watershed",
-    ["Turbidity and Secchi depth (in-domain, log10); antecedent rainfall (1–30 days), temperature, days since a 25 mm storm;",
-     "% of watershed under permits or mapped as mine land; 5 and 10 km buffers; land cover and other sediment sources"])
-arrow(ax, 5, 3.35, 3.1)
-box(ax, 0.1, 2.6, 9.8, 0.5, "Mixed-effects models, Sentinel-2 and Landsat 8/9 separately",
-    ["Reservoir random effects and station variance component; 11 reservoirs; mining terms tested with t on 9 df"])
-mid = [("Between reservoirs", ["Mining level (permits, mine land, buffers)", "Minimum detectable effects"]),
-       ("Within reservoirs", ["Rainfall effect, rain × mining", "Storm recovery after 25 mm", "Year-to-year active mining"]),
-       ("Trends, 2017–2026", ["Shared and lake-specific trends", "Year × mining", "Seasonal Mann–Kendall"])]
+    x = x0 + i * (bw + gap)
+    box(ax, x, 4.08, bw, 1.1, t, l)
+    arrow(ax, x + bw / 2, 4.08, 3.88)
+box(ax, x0, 3.3, full, 0.58, "Variables for each station-date and watershed",
+    ["Turbidity and Secchi depth (log10); station and watershed-mean antecedent rainfall, temperature;",
+     "% of watershed under permits or mapped as mine land (also distance-weighted); land cover and other sources"])
+arrow(ax, W / 2, 3.3, 3.1)
+box(ax, x0, 2.52, full, 0.58, "Mixed-effects models, Sentinel-2 and Landsat 8/9 separately",
+    ["Reservoir random effects, station variance component; 11 reservoirs; mining terms tested with t on 9 df;",
+     "retrieval uncertainty propagated by 200 Monte Carlo draws per scenario (Rubin's rules)"])
+mid = [("Between reservoirs", ["Mining level (permits,", "mine land, buffers,", "distance-weighted)", "Minimum detectable effects"]),
+       ("Within reservoirs", ["Rainfall effect,", "rain \u00d7 mining, rain \u00d7 size", "Storm recovery", "Year-to-year active mining"]),
+       ("Trends, 2017\u20132026", ["Shared and lake-specific", "trends", "Year \u00d7 mining", "Seasonal Mann\u2013Kendall"]),
+       ("Mechanisms and risk", ["Inflow discharge vs rainfall", "Residence time", "Turbidity-spike", "exceedance risk"])]
 for i, (t, l) in enumerate(mid):
-    x = 0.1 + i * 3.35
-    arrow(ax, x + 1.55, 2.6, 2.35)
-    box(ax, x, 1.4, 3.1, 0.95, t, l)
-    arrow(ax, x + 1.55, 1.4, 1.15)
-box(ax, 0.1, 0.1, 9.8, 1.05, "Robustness checks",
-    ["Permit categories, Kentucky-only permits, Fishtrap excluded, cloud limits, 2017–2025 only;",
+    x = x0 + i * (bw + gap)
+    arrow(ax, x + bw / 2, 2.52, 2.22)
+    box(ax, x, 1.12, bw, 1.1, t, l)
+    arrow(ax, x + bw / 2, 1.12, 0.92)
+box(ax, x0, 0.06, full, 0.86, "Robustness checks",
+    ["Permit categories, Kentucky-only permits, Fishtrap excluded, cloud limits, 2017\u20132025 only;",
      "leave one reservoir out, two-stage test, clustered SEs, thinned record, Landsat replication;",
-     "morphology and land-cover covariates; forest loss, years since mining, roads, slope, soils and geology"])
+     "morphology, land-cover and other-source covariates; watershed rainfall; propagated retrieval error"])
 save(fig, "Figure2_workflow.png")
 
 # ---------------- Figure 3: rainfall (needs daily PRISM) ----------------

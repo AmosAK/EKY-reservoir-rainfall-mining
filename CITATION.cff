@@ -26,7 +26,7 @@ authors:
     given-names: Demetrio Periferachis
     affiliation: "University of Kentucky"
 license: MIT
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-22"
 keywords: [surface coal mining, reservoirs, water clarity, turbidity, rainfall, mixed-effects models, Sentinel-2, Landsat, Kentucky]
 references:
